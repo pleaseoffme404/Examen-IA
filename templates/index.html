@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Análisis de Datos - Examen</title>
+</head>
+<body>
+    <div class="container">
+        <div class="panel-left">
+            <h1>Panel de Control</h1>
+            <div class="card">
+                <h2>Medidas de Tendencia Central</h2>
+                <p>Métrica aplicada a la columna: <strong>Velocidad</strong></p>
+                <ul>
+                    <li>Media: {{ stats.media | round(2) }}</li>
+                    <li>Mediana: {{ stats.mediana }}</li>
+                    <li>Moda: {{ stats.moda }}</li>
+                </ul>
+            </div>
+            
+            <div class="card">
+                <h2>Tabla de Frecuencias (Color)</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Color</th>
+                            <th>Abs</th>
+                            <th>Rel</th>
+                            <th>Acum</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for i, row in frecuencias.iterrows() %}
+                        <tr>
+                            <td>{{ row['color'] }}</td>
+                            <td>{{ row['absoluta'] }}</td>
+                            <td>{{ row['relativa'] | round(2) }}</td>
+                            <td>{{ row['acumulada'] }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="panel-right">
+            <img src="data:image/png;base64,{{ grafico }}" alt="Visualización de Datos">
+        </div>
+    </div>
+</body>
+</html>
